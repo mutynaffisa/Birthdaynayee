@@ -1,0 +1,355 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Courier New', Courier, monospace, sans-serif;
+}
+
+body {
+    background-color: #0d1410; /* Hijau gelap estetik */
+    color: #e3ede7;
+    overflow: hidden;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Canvas Efek Hujan Hijau Mint */
+canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    opacity: 0.25;
+}
+
+.screen {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.6s ease-in-out;
+    z-index: 2;
+}
+
+.screen.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* Elemen Karakter Gede */
+.cute-char-big {
+    font-size: 6rem;
+    text-align: center;
+    margin-bottom: 20px;
+    filter: drop-shadow(0 0 15px #a3e6be);
+    animation: bounce 1.5s infinite alternate;
+}
+
+@keyframes bounce {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-20px); }
+}
+
+/* Tombol Tema Hijau Sage */
+.btn-primary {
+    padding: 15px 35px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    background: linear-gradient(45deg, #7da88a, #a6cfb2);
+    color: #1e3325;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 0 20px rgba(125, 168, 138, 0.5);
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 35px rgba(166, 207, 178, 0.8);
+}
+
+/* Countdown & Teks Sinematik */
+#countdown {
+    font-size: 9rem;
+    font-weight: bold;
+    color: #a6cfb2;
+    text-shadow: 0 0 30px #7da88a;
+}
+
+#cinemaText {
+    font-size: 3.5rem;
+    color: #ccebdf;
+    text-shadow: 0 0 20px rgba(125, 168, 138, 0.8);
+    text-align: center;
+}
+
+/* SLIDE FOTO BUKU POLAROID */
+.slide-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    width: 90%;
+    max-width: 400px;
+}
+
+.quote-bubble {
+    background: white;
+    color: #2b4233;
+    padding: 12px 25px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 1.1rem;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    position: relative;
+    text-align: center;
+}
+
+.quote-bubble::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-width: 10px 10px 0;
+    border-style: solid;
+    border-color: white transparent;
+}
+
+.book-wrapper {
+    width: 280px;
+    height: 340px;
+    background: #fff;
+    padding: 15px 15px 45px 15px;
+    border-radius: 4px;
+    box-shadow: 10px 10px 30px rgba(0,0,0,0.5);
+    cursor: pointer;
+    transform: rotate(-2deg);
+    position: relative;
+}
+
+.sticker-photo {
+    position: absolute;
+    top: -15px;
+    right: -15px;
+    font-size: 2.5rem;
+    z-index: 5;
+    transform: rotate(15deg);
+}
+
+.photo-slide {
+    width: 100%;
+    height: 100%;
+    background: #222;
+    overflow: hidden;
+    position: relative;
+}
+
+.photo-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.photo-slide img.active { opacity: 1; }
+
+.tap-hint, .hint-text {
+    margin-top: 15px;
+    font-size: 0.85rem;
+    color: #9cbda7;
+    animation: blink 1.5s infinite;
+}
+
+@keyframes blink { 0%, 100% { opacity: 0.4; } 50% { opacity: 1; } }
+
+/* JEBAKAN KUIS */
+.kuis-box {
+    background: rgba(255, 255, 255, 0.95);
+    color: #2b4233;
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(125, 168, 138, 0.4);
+    max-width: 320px;
+}
+.cute-gif { font-size: 3rem; margin-bottom: 10px; }
+.kuis-box h2 { font-size: 1.2rem; margin-bottom: 25px; line-height: 1.4; }
+.kuis-buttons { display: flex; gap: 15px; justify-content: center; position: relative; height: 50px; width: 260px;}
+
+#btn-ga {
+    position: absolute;
+    padding: 12px 25px;
+    background: #879c8f;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+/* GALAXY BENTUK HATI */
+.heart-galaxy {
+    position: relative;
+    width: 360px;
+    height: 360px;
+    margin-bottom: 40px;
+}
+
+.heart-photo {
+    position: absolute;
+    width: 65px;
+    height: 65px;
+    border: 3px solid #fff;
+    border-bottom: 12px solid #fff;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+    opacity: 0;
+    transform: scale(0) rotate(-45deg);
+    transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.heart-photo img { width: 100%; height: 100%; object-fit: cover; }
+.heart-photo.boom { opacity: 1; transform: scale(1) rotate(var(--rot)); }
+.hidden { display: none !important; }
+
+/* KARTU UCAPAN RESPONSIVE FIXED (Pembungkus baru agar otomatis turun ke bawah area pandang HP) */
+.envelope-wrapper {
+    position: relative;
+    width: 330px;
+    height: 220px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 150px; /* Jarak atas aman agar kertas mekar tidak nabrak batas layar */
+    transition: margin-top 0.5s ease;
+}
+
+.letter-container {
+    position: absolute;
+    bottom: 0;
+    width: 330px;
+    height: 220px;
+    background: #628a6f;
+    border-radius: 0 0 10px 10px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+    cursor: pointer;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.envelope-flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-left: 165px solid transparent;
+    border-right: 165px solid transparent;
+    border-top: 120px solid #7ba388;
+    transform-origin: top;
+    transition: transform 0.5s ease;
+    z-index: 3;
+}
+
+.envelope-body {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    border-left: 165px solid transparent;
+    border-right: 165px solid transparent;
+    border-bottom: 100px solid #53755e;
+    border-radius: 0 0 10px 10px;
+    z-index: 2;
+}
+
+.letter-paper {
+    position: absolute;
+    bottom: 15px;
+    left: 15px;
+    width: 300px;
+    height: 190px;
+    background: #fafaf7;
+    color: #2b4233;
+    border-radius: 8px;
+    padding: 15px;
+    z-index: 1;
+    transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.letter-paper h2 {
+    font-size: 1.1rem;
+    color: #4b6b55;
+    margin-bottom: 10px;
+    text-align: center;
+    border-bottom: 2px dashed #b1cfba;
+    padding-bottom: 5px;
+    flex-shrink: 0;
+}
+
+.scrollable-text {
+    flex-grow: 1;
+    overflow-y: auto;
+    font-size: 0.85rem;
+    line-height: 1.6;
+    padding-right: 8px;
+}
+
+.scrollable-text p { margin-bottom: 12px; }
+.scrollable-text::-webkit-scrollbar { width: 5px; }
+.scrollable-text::-webkit-scrollbar-thumb { background: #cbdad0; border-radius: 10px; }
+
+/* ANIMASI SURAT MEKAR RESPONSIVE (Y-axis diubah ke -150px biar pas center di layar HP) */
+.letter-container.open { height: 220px; }
+.letter-container.open .envelope-flap { transform: rotateX(180deg); z-index: 0; }
+.letter-container.open .letter-paper {
+    transform: translateY(-150px); 
+    height: 350px; /* Tinggi disesuaikan dengan rasio view-height mobile standard */
+    z-index: 4;
+    box-shadow: 0 -10px 30px rgba(0,0,0,0.3);
+}
+
+/* Maskot Mengapung */
+.floating-mascot {
+    position: absolute;
+    font-size: 3.5rem;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    z-index: 1;
+}
+.floating-mascot.left { left: 15px; top: 12%; animation: float 3s infinite alternate; }
+.floating-mascot.right { right: 15px; bottom: 12%; animation: float 3s infinite alternate-reverse; }
+
+.screen.active .floating-mascot { opacity: 0.8; }
+
+@keyframes float {
+    0% { transform: translateY(0) rotate(0deg); }
+    100% { transform: translateY(-15px) rotate(10deg); }
+}
+
+/* Elemen Hujan Mini */
+.floating-heart {
+    position: absolute;
+    display: block;
+    pointer-events: none;
+    z-index: 999;
+    animation: floatDown var(--duration) linear infinite;
+    opacity: var(--opacity);
+    font-size: var(--size);
+}
+@keyframes floatDown {
+    0% { transform: translateY(-10vh) rotate(0deg); }
+    100% { transform: translateY(110vh) rotate(360deg); }
+}

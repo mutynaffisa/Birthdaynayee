@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Sayang Mint ✨</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <canvas id="matrixCanvas"></canvas>
+
+    <div id="screen1" class="screen active">
+        <div class="start-box">
+            <div class="cute-char-big">💚🦖</div>
+            <button onclick="startEverything()" class="btn-primary">Open Your Gift 🎁</button>
+        </div>
+    </div>
+
+    <div id="screen2" class="screen">
+        <div id="countdown">3</div>
+    </div>
+
+    <div id="screen3" class="screen">
+        <h1 id="cinemaText"></h1>
+    </div>
+
+    <div id="screen4" class="screen">
+        <div class="slide-container">
+            <div class="quote-bubble" id="quoteBubble">Happy Birthday Sayang 💚</div>
+            <div class="book-wrapper">
+                <div class="sticker-photo">🌱</div>
+                <div class="photo-slide" id="photoSlide">
+                    </div>
+            </div>
+            <p class="tap-hint">Ketuk fotonya untuk lihat momen selanjutnya... 👉</p>
+        </div>
+    </div>
+
+    <div id="screen-kuis" class="screen">
+        <div class="kuis-box">
+            <div class="cute-gif">🥺👉👈</div>
+            <h2>Pertanyaan Serius... <br> Kamu kangen gak sama aku?</h2>
+            <div class="kuis-buttons">
+                <button id="btn-ya" onclick="kuisSelesai()" class="btn-primary">Kangen Banget! 💚</button>
+                <button id="btn-ga" class="btn-secondary">Enggak 😜</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="screen5" class="screen">
+        <div class="heart-galaxy" id="heartGalaxy"></div>
+        <button id="btnToCard" class="btn-primary hidden" onclick="goToCardScreen()">Buka Surat Rahasia 💌</button>
+    </div>
+
+    <div id="screen6" class="screen">
+        <div class="floating-mascot left">✨🧸</div>
+        <div class="floating-mascot right">🦖✨</div>
+
+        <div class="envelope-wrapper">
+            <div class="letter-container" id="letterBox" onclick="openLetter()">
+                <div class="envelope-flap"></div>
+                <div class="envelope-body"></div>
+                <div class="letter-paper">
+                    <h2>For My Polaroid Love 🤍 📸</h2>
+                    <div class="scrollable-text">
+                        <p><strong>Selamat ulang tahun yang paling kece, tercantik, dan paling mantap satu upi!</strong> 🥳✨</p>
+                        <p>Hari ini semesta lagi baik banget kayaknya, soalnya 20 tahun yang lalu dia nurunin satu manusia paling berharga dengan seagala keriweuhannya ke bumiwkwk. Makasih ya udah lahir dan selalu bikin hari-hariku jadi super nano nano! 💚</p>
+                        <p>Makasih ya udah lahir ke dunia ini, makasih udah jadi pribadi yang luar biasa baik, penyabar (menghadapi fisika itu wkwkw), dan selalu menyebarkan energi positif. Kalau dihitung-hitung, stok kebaikan kamu itu kayaknya meluap dah!</p>
+                        <p>Di umur yang baru ini, aku doain semoga semesta selalu berpihak sama kamu. Semoga semua mimpi doa doa kamu itu dikabulin satu per satu tanpa terkecuali. Tetap jadi diri kamu yang ceria, jangan begadang dan ovt mulu 😤, dan kalau lagi capek, ingat kalau aku bakal selalu jadi tempat kamu cerita panjang lebar.</p>
+                        <p><em>"As long as you're smiling, I'm happy. Stay happy, my love..."</em> Aku janji bakal terus ada di setiap babak kehidupan kamu selanjutnya, buat nemenin kamu ketawa sampai nangis bareng. You deserve all the love and happiness in this universe! 🌎💫</p>
+                        <br>
+                        <p class="signature">With love and hugs,<br><strong>muwti❤️</strong></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <p class="hint-text">Sentuh amplopnya buat buka surat cintamu! 😉</p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
